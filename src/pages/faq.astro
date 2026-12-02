@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import pages from '../data/pages.json';
+
+const { faq } = pages;
+---
+
+<BaseLayout
+  title="Custom Ordering FAQ — Lapel Pins & Embroidery Patches Guide"
+  description="Frequently asked questions on custom lapel pins (die-casting, photo-etched, offset printing, imitation hard enamel) and custom embroidery patch specifications."
+  currentPath="/faq"
+>
+  <section class="bg-navy-950 text-white bg-navy-grid border-b border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold-400">Buyer’s Technical Guide</p>
+      <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight">
+        Ordering <span class="font-serif italic font-medium text-gold-400">FAQ &amp; Craft Guides</span>
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl">
+        Everything OEM buyers need to know about selecting metal stamping, die-casting, enamel finishes, and embroidery patch specifications.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+    <!-- Lapel Pins Accordion -->
+    <div>
+      <p class="font-mono text-xs uppercase tracking-widest text-gold-600">Metal Craft Processes</p>
+      <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy-900 mb-6">
+        Custom Lapel Pins FAQ
+      </h2>
+      <div class="space-y-3">
+        {faq.lapelPins.map((item, idx) => (
+          <details
+            open={idx === 0}
+            class="group rounded-2xl border border-ivory-200 bg-white shadow-xs open:border-gold-500/70 transition"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 font-bold text-navy-900 text-sm sm:text-base">
+              <span class="flex items-center gap-3">
+                <span class="font-mono text-xs font-bold text-gold-600">0{idx + 1}</span>
+                <span>{item.question}</span>
+              </span>
+              <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ivory-100 text-navy-900 group-open:rotate-45 group-open:bg-gold-500 group-open:text-white transition">
+                +
+              </span>
+            </summary>
+            <div class="px-6 pb-6 pt-1 text-sm leading-relaxed text-slate-600 space-y-3 border-t border-ivory-100">
+              {item.answers.map((ans) => (
+                <p>{ans}</p>
+              ))}
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+
+    <!-- Custom Embroidery Patches Guides -->
+    <div id="patches" class="scroll-mt-28">
+      <p class="font-mono text-xs uppercase tracking-widest text-gold-600">Textile &amp; Backing Reference</p>
+      <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy-900 mb-6">
+        Custom Embroidery Patches Guide
+      </h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {faq.patchGuides.map((guide, i) => (
+          <button
+            type="button"
+            data-lightbox-src={guide.image}
+            data-lightbox-caption={guide.title}
+            class="group overflow-hidden rounded-2xl border border-ivory-200 bg-white shadow-xs hover:border-gold-500 hover:shadow-lg transition text-left cursor-zoom-in"
+          >
+            <div class="aspect-[4/3] overflow-hidden bg-ivory-50 p-2 flex items-center justify-center">
+              <img
+                src={guide.image}
+                alt={guide.title}
+                loading="lazy"
+                class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div class="p-4 flex items-center justify-between">
+              <span class="text-sm font-bold text-navy-900">{guide.title || `Embroidery Guide ${i + 1}`}</span>
+              <span class="font-mono text-[11px] text-gold-600">Enlarge</span>
+            </div>
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="rounded-2xl bg-navy-900 p-8 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <h3 class="text-lg font-bold">Need help matching Pantone® enamel colors?</h3>
+        <p class="mt-1 text-sm text-slate-300">Use our interactive Pantone Solid Coated reference guide or email your artwork directly.</p>
+      </div>
+      <div class="flex gap-3 shrink-0">
+        <a href="/pantone" class="rounded-xl bg-gold-500 px-5 py-2.5 text-xs font-bold text-navy-950 hover:bg-gold-400 transition">
+          Pantone Guide
+        </a>
+        <a href="/contact" class="rounded-xl border border-white/20 px-5 py-2.5 text-xs font-semibold text-white hover:border-gold-400 transition">
+          Ask an Engineer
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

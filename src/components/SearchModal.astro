@@ -1,0 +1,266 @@
+---
+import taxonomy from '../data/taxonomy.json';
+---
+
+<div
+  id="bonjet-search-modal"
+  class="fixed inset-0 z-[90] hidden items-start justify-center bg-navy-950/70 backdrop-blur-sm p-4 pt-14 md:pt-20"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Search Bonjet Product Catalog"
+>
+  <div class="w-full max-w-3xl overflow-hidden rounded-2xl border border-ivory-200 bg-white shadow-2xl">
+    <!-- Search Input Header -->
+    <div class="flex items-center gap-3 border-b border-ivory-200 px-5 py-4">
+      <svg class="h-5 w-5 text-gold-600 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+      </svg>
+      <input
+        id="bonjet-search-input"
+        type="text"
+        placeholder="Search 767+ custom products by name, material, SKU (e.g. lapel pin, brass, enamel, lanyard, BJ-1000)..."
+        class="w-full bg-transparent text-base text-navy-900 placeholder:text-slate-400 focus:outline-none"
+        autocomplete="off"
+      />
+      <button
+        id="bonjet-search-clear"
+        type="button"
+        class="hidden text-xs font-medium text-slate-400 hover:text-navy-900 px-2 py-1 rounded cursor-pointer"
+      >
+        Clear
+      </button>
+      <kbd class="hidden sm:inline-flex items-center rounded border border-ivory-200 bg-ivory-50 px-2 py-0.5 font-mono text-[11px] text-slate-500">
+        ESC
+      </kbd>
+      <button
+        id="bonjet-search-close"
+        type="button"
+        class="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-ivory-100 hover:text-navy-900 transition cursor-pointer"
+        aria-label="Close search"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Quick Category Filter Pills -->
+    <div class="flex items-center gap-2 overflow-x-auto border-b border-ivory-200 bg-ivory-50/80 px-5 py-2.5">
+      <button
+        type="button"
+        data-search-cat="all"
+        class="search-cat-pill shrink-0 rounded-full bg-navy-900 px-3 py-1 text-xs font-semibold text-white transition cursor-pointer"
+      >
+        All Lines
+      </button>
+      {taxonomy.map((cat) => (
+        <button
+          type="button"
+          data-search-cat={cat.slug}
+          class="search-cat-pill shrink-0 rounded-full border border-ivory-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 hover:border-gold-500 hover:text-navy-900 transition cursor-pointer"
+        >
+          {cat.name}
+        </button>
+      ))}
+    </div>
+
+    <!-- Status Bar -->
+    <div class="flex items-center justify-between px-5 py-2 text-xs text-slate-500 border-b border-ivory-100 bg-white">
+      <span id="bonjet-search-status">Type to search across all 767 products instantly...</span>
+      <a href="/products" class="font-semibold text-gold-600 hover:text-navy-900 transition">
+        Browse full catalog &rarr;
+      </a>
+    </div>
+
+    <!-- Results List -->
+    <div id="bonjet-search-results" class="max-h-[58vh] overflow-y-auto divide-y divide-ivory-100 p-2">
+      <!-- Populated dynamically -->
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const modal = document.getElementById('bonjet-search-modal');
+    const input = document.getElementById('bonjet-search-input');
+    const clearBtn = document.getElementById('bonjet-search-clear');
+    const closeBtn = document.getElementById('bonjet-search-close');
+    const resultsEl = document.getElementById('bonjet-search-results');
+    const statusEl = document.getElementById('bonjet-search-status');
+    const catButtons = document.querySelectorAll('.search-cat-pill');
+
+    let indexData = null;
+    let loadingPromise = null;
+    let activeCat = 'all';
+
+    async function ensureIndex() {
+      if (indexData) return indexData;
+      if (!loadingPromise) {
+        statusEl.textContent = 'Loading product index...';
+        loadingPromise = fetch('/search-index.json')
+          .then((r) => r.json())
+          .then((data) => {
+            indexData = data;
+            return data;
+          })
+          .catch(() => {
+            statusEl.textContent = 'Failed to load search index.';
+            return [];
+          });
+      }
+      return loadingPromise;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderResults() {
+      if (!indexData) return;
+      const q = (input.value || '').trim().toLowerCase();
+      clearBtn.classList.toggle('hidden', q.length === 0);
+
+      const tokens = q.split(/\s+/).filter(Boolean);
+      let matches = indexData;
+
+      if (activeCat !== 'all') {
+        matches = matches.filter((item) => item.p === activeCat || item.c === activeCat);
+      }
+
+      if (tokens.length > 0) {
+        matches = matches
+          .map((item) => {
+            const hayTitle = item.t.toLowerCase();
+            const haySku = item.sku.toLowerCase();
+            const hayCat = (item.cn + ' ' + item.pn).toLowerCase();
+            const hayDesc = (item.d || '').toLowerCase();
+            let score = 0;
+            for (const tok of tokens) {
+              if (haySku.includes(tok)) score += 10;
+              else if (hayTitle.includes(tok)) score += 6;
+              else if (hayCat.includes(tok)) score += 3;
+              else if (hayDesc.includes(tok)) score += 1;
+              else return null;
+            }
+            return { item, score };
+          })
+          .filter(Boolean)
+          .sort((a, b) => b.score - a.score)
+          .map((x) => x.item);
+      }
+
+      const total = matches.length;
+      const shown = matches.slice(0, 36);
+
+      if (tokens.length === 0 && activeCat === 'all') {
+        statusEl.textContent = `Showing featured preview of ${indexData.length} products — type keywords to filter`;
+      } else {
+        statusEl.textContent = `Found ${total} matching product${total === 1 ? '' : 's'}${total > shown.length ? ` (showing top ${shown.length})` : ''}`;
+      }
+
+      if (shown.length === 0) {
+        resultsEl.innerHTML = `
+          <div class="py-12 px-6 text-center">
+            <p class="text-base font-semibold text-navy-900">No matching products found</p>
+            <p class="mt-1 text-sm text-slate-500">Try searching broader terms like "pin", "medal", "lanyard", "zinc", "enamel", or "PVC".</p>
+            <a href="/contact" class="mt-4 inline-flex items-center gap-2 rounded-lg bg-navy-900 px-4 py-2 text-xs font-semibold text-white hover:bg-gold-600 transition">
+              Can't find your custom spec? Send OEM Inquiry &rarr;
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      resultsEl.innerHTML = shown
+        .map(
+          (item) => `
+          <a href="/products/${encodeURIComponent(item.id)}" class="flex items-center gap-4 rounded-xl p-2.5 hover:bg-ivory-50 transition group">
+            <div class="h-14 w-16 shrink-0 overflow-hidden rounded-lg border border-ivory-200 bg-white flex items-center justify-center p-1">
+              <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.t)}" loading="lazy" class="max-h-full max-w-full object-contain" />
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-[11px] font-semibold text-gold-600">${escapeHtml(item.sku)}</span>
+                <span class="truncate rounded bg-ivory-100 px-1.5 py-0.5 text-[11px] font-medium text-navy-800">${escapeHtml(item.cn)}</span>
+              </div>
+              <p class="mt-0.5 truncate text-sm font-semibold text-navy-900 group-hover:text-gold-600 transition">${escapeHtml(item.t)}</p>
+              ${item.d ? `<p class="truncate text-xs text-slate-500">${escapeHtml(item.d)}</p>` : ''}
+            </div>
+            <svg class="h-4 w-4 shrink-0 text-slate-300 group-hover:text-gold-600 group-hover:translate-x-0.5 transition" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        `
+        )
+        .join('');
+    }
+
+    async function openSearch(initialQuery) {
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (typeof initialQuery === 'string' && initialQuery.length > 0) {
+        input.value = initialQuery;
+      }
+      setTimeout(() => input?.focus(), 30);
+      await ensureIndex();
+      renderResults();
+    }
+
+    function closeSearch() {
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    window.openBonjetSearch = openSearch;
+
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-open-search]')) {
+        e.preventDefault();
+        openSearch();
+      }
+    });
+
+    closeBtn?.addEventListener('click', closeSearch);
+    modal?.addEventListener('click', function (e) {
+      if (e.target === modal) closeSearch();
+    });
+
+    clearBtn?.addEventListener('click', function () {
+      input.value = '';
+      input.focus();
+      renderResults();
+    });
+
+    input?.addEventListener('input', renderResults);
+
+    catButtons.forEach((btn) => {
+      btn.addEventListener('click', function () {
+        activeCat = btn.getAttribute('data-search-cat') || 'all';
+        catButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.className = isActive
+            ? 'search-cat-pill shrink-0 rounded-full bg-navy-900 px-3 py-1 text-xs font-semibold text-white transition cursor-pointer'
+            : 'search-cat-pill shrink-0 rounded-full border border-ivory-200 bg-white px-3 py-1 text-xs font-medium text-slate-600 hover:border-gold-500 hover:text-navy-900 transition cursor-pointer';
+        });
+        renderResults();
+      });
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearch();
+      } else if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+        closeSearch();
+      }
+    });
+  })();
+</script>

@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #08121d;
+  --color-navy-900: #0c1b2a;
+  --color-navy-800: #152a40;
+  --color-navy-700: #1f3b58;
+  --color-ivory-50: #faf8f4;
+  --color-ivory-100: #f3efe7;
+  --color-ivory-200: #e7e1d5;
+  --color-gold-400: #d9b66b;
+  --color-gold-500: #b88e3e;
+  --color-gold-600: #967028;
+  --color-gold-700: #75551b;
+
+  --font-sans: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-ivory-50);
+    color: var(--color-navy-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--color-ivory-50);
+    color: var(--color-navy-900);
+  }
+
+  ::selection {
+    background-color: rgba(184, 142, 62, 0.22);
+    color: #0c1b2a;
+  }
+}
+
+/* Precision architectural subtle grid background */
+.bg-precision-grid {
+  background-image:
+    linear-gradient(to right, rgba(12, 27, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(12, 27, 42, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-navy-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Brushed metallic sheen for gold accents */
+.gold-rule {
+  background: linear-gradient(90deg, rgba(184, 142, 62, 0), #b88e3e 20%, #d9b66b 50%, #b88e3e 80%, rgba(184, 142, 62, 0));
+}
+
+/* Product gallery image framing */
+.product-plinth {
+  background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f7f5f0 100%);
+}
+
+/* Custom thin scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f3efe7;
+}
+::-webkit-scrollbar-thumb {
+  background: #cfc7b8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b88e3e;
+}

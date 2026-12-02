@@ -1,0 +1,183 @@
+{
+  "company": {
+    "images": [
+      "/uploads/ueditor/20191116/1-191116095912621.jpg",
+      "/uploads/ueditor/20191116/1-191116095923403.jpg"
+    ],
+    "videoUrl": "https://www.youtube.com/embed/XsR0q2uPABQ",
+    "orgChartImage": "/uploads/allimg/20191019/1-191019221613392.jpg",
+    "locations": [
+      {
+        "name": "China Factory (Dongguan)",
+        "address": "No.3-1, South Gaobu Bldg., Gaubu Town, Dongguan City, Guangdong Province, China"
+      },
+      {
+        "name": "China Factory (Zhongshan)",
+        "address": "Jiao Kou Industrail Area, Yu Min Blvd., Dongsheng Town, Zhongshan City, Guangdong Province, China"
+      },
+      {
+        "name": "Bonjet International Ltd.(Warehouse)",
+        "address": "Unit A2, 6/F, Goldlion Holdings Centre, 13-15 Yuen Shun Circuit, Siu Lek Yeun, Shatin, N.T. Hong Kong"
+      },
+      {
+        "name": "Bonjet International Ltd.",
+        "address": "Room 1201A, 12/F, Tower B, New Mandarin Plaza, 14 Science Museum Road, TST East, Kowloon, Hong Kong"
+      }
+    ]
+  },
+  "factoryTour": {
+    "note": "Inside our 3 factory buildings with 54,500 meters2, we have the latest machines for stamping, cutting, baking, coloring, polishing, soldering, plating, grinding, engraving die, photo etching, printing & other processes. Below are few of the machineries photos. For embroidery & lanyard items, it is in a individual building. Over a dozen bridge type fully computerized machines are deployed in serving orders.",
+    "photos": [
+      "/uploads/allimg/20191020/1-1910201Q45V53.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45G18.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45G93.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45I01.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45I03.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45M91.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45I22.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45L42.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45J26.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45I57.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45M54.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45H05.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45H52.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45N13.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45KC.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45G24.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45N22.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45I20.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45KH.jpg",
+      "/uploads/allimg/20191020/1-1910201Q45O25.jpg"
+    ],
+    "videos": [
+      "https://www.youtube.com/embed/MsI45qpOyCI",
+      "https://www.youtube.com/embed/C0Agbw0xbxc",
+      "https://www.youtube.com/embed/MBa3oPMpDb8"
+    ]
+  },
+  "privacyPolicy": {
+    "intro": "Bonjet respects the privacy rights and interests of each customer. Bonjet will observe the principles when processing your personal information fairly and lawfully. We take the protection of personal data very seriously. We want you to know when we are storing your data, what data we are storing and how we are using it.",
+    "sections": [
+      {
+        "heading": "Personal Information You Provide to Us through Our Site.",
+        "paragraphs": [
+          "We may collect and store personal information that you choose to voluntarily provide to us when you provide it through the Site. The types of personal information may include:",
+          "Company name, contact name, job title, company website, country, business type, email, telephone, number, fax number, address",
+          "Other personal information you may include in content you submit on the Site."
+        ]
+      },
+      {
+        "heading": "Cookie",
+        "paragraphs": [
+          "There is a technology called cookie which is an element of data that a website can send to your browser which may then store on your system. Some Site pages use cookies so that we can better serve you when you return to our Site. You can set your browser to notify you when you receive a cookie, giving the chance to decide whether to accept it.",
+          "We use Track ID (cookies) to collect and store information when you visit our website; the information is saved at Alibaba Cloud and used to identify your browser or device.",
+          "Cookies do not harm your computer and do not contain any viruses. Cookies help make our website more user-friendly, efficient, and secure. Cookies are small text files that are stored on your computer and saved by your browser. Using cookies enables us to provide you with certain features and provides us with information regarding website visits."
+        ]
+      },
+      {
+        "heading": "Web analysis with Google Analytics",
+        "paragraphs": [
+          "We use Google Analytics to analyze user activity in order to improve the Website. For example, using Google Analytics Cookies we can look at aggregate patterns like the average number of searches that users perform, what keywords users searched, countries and languages. We can use such analysis to gain insights about how to improve the functionality and experience of the website. You can visit Google Analytics’ Privacy Policy at: https://policies.google.com/technologies/cookies."
+        ]
+      },
+      {
+        "heading": "How We Use Your Personal Information",
+        "paragraphs": [
+          "Bonjet will supply information on our products or any other professional information based on inquiries received. Without your explicit consent or a legal basis, your personal data or browse history is not passed on to third parties outside the scope. Part of the data is collected to ensure the proper functioning of the website. Other data can be used to analyze how visitors use the site."
+        ]
+      },
+      {
+        "heading": "Information, Blocking, Deletion",
+        "paragraphs": [
+          "As permitted by law, you have the right to be provided at any time with information free of charge about any of your personal data that is stored as well as its origin, the recipient and the purpose for which it has been processed. You also have the right to have this data corrected, blocked or deleted. You can contact us (sales@bonjet.com) at any time using the address given in our legal notice if you have further questions on the topic of personal data.",
+          "All the collected information is saved for 24 months on Alibaba Cloud and regularly deleted every month."
+        ]
+      },
+      {
+        "heading": "Information Security",
+        "paragraphs": [
+          "We use standard security technology SSL or HTTPS standard technology for keeping an internet connection secure and safeguarding any sensitive data that is being sent between two systems, preventing criminals from reading and modifying any information transferred, including potential personal details."
+        ]
+      },
+      {
+        "heading": "Changes to This Privacy Policy",
+        "paragraphs": [
+          "We may update this Privacy Policy to reflect changes to our information practices. If we make any material changes we will notify you by email (sent to the e-mail address specified in your account) or by means of a notice on this website prior to the change becoming effective."
+        ]
+      },
+      {
+        "heading": "Contact Us",
+        "paragraphs": [
+          "If you have any questions about how we protect your personal information, please contact us:",
+          "Company Name: Bonjet International Ltd.",
+          "Email: sales@bonjet.com",
+          "Tel: +852 2632 7033"
+        ]
+      }
+    ]
+  },
+  "faq": {
+    "lapelPins": [
+      {
+        "question": "What should I provide if I’d like to order custom-made lapel pin?",
+        "answers": [
+          "Please provide your requested size, quantity, artwork, material and process, we’ll provide unit price and set up fee for your reference. The more details you offer, the more accurate price shall be provided."
+        ]
+      },
+      {
+        "question": "What is die-casting?",
+        "answers": [
+          "Die-casting is a metal casting process that is characterized by forcing molten metal under high pressure into a mold cavity. Once the mold cavity is filled, the pressure is maintained until the casting solidifies after cooling down. Then the half-finished products would be polished, electroplated and color-filled."
+        ]
+      },
+      {
+        "question": "What is photo –etched?",
+        "answers": [
+          "We’ll prepare film, which has your design already and then transfer your design from film onto a sheet of brass. Your design would be etched by acid chemical, and then we’ll have the brass with electroplating and color filling."
+        ]
+      },
+      {
+        "question": "What is offset printing?",
+        "answers": [
+          "Offset printing is also named 4 color process printing (Cyan / Magenta/ Yellow & K-Black), no matter how many colors involved in the art, we charge the printing set up fee for 4 colors if there is no metal border left on the edge or 5 colors if metal border is necessary on the edge, the extra one is for white background color.",
+          "Generally speaking, if the pins must be made by offset printing, there should be no PMS numbers instruction because we will use CMYK to present the colors.Offset printed lapel pins are perfect for designs that contain gradient colors.We’ll print your motif on the metal and then die cut each piece."
+        ]
+      },
+      {
+        "question": "What is imitation hard enamel?",
+        "answers": [
+          "Imitation hard enamel is invented in early 1990 and also named Soft cloisonne or synthetic cloisonné.",
+          "It would be filled into the stamped metal first, and have polishing and electroplating afterwards. It is hard to tell the difference between real hard enamel and imitation hard enamel colors, but if you stab the color parts with knife point, imitation hard enamel colors will get visible marks, however real hard enamel colors won't because colors are as hard as tiles."
+        ]
+      },
+      {
+        "question": "What if my design contains gradient color? Is it possible to produce?",
+        "answers": [
+          "You could choose offset printing for your design."
+        ]
+      }
+    ],
+    "patchGuides": [
+      {
+        "title": "Customer Embroidery Patches 1",
+        "image": "/uploads/allimg/20191122/1-191122162550336.jpg"
+      },
+      {
+        "title": "Customer Embroidery Patches 2",
+        "image": "/uploads/allimg/20191122/1-19112216261LU.jpg"
+      },
+      {
+        "title": "Customer Embroidery Patches 3",
+        "image": "/uploads/allimg/20191122/1-19112216262HS.jpg"
+      }
+    ]
+  },
+  "contact": {
+    "companyName": "Bonjet International Limited",
+    "address": "Room 1201A, 12/F, Tower B, New Mandarin Plaza, 14 Science Museum Road, TST East, Kowloon, Hong Kong",
+    "tel": "(852) 2632 7033",
+    "fax": "(852) 2637 6806",
+    "email": "sales@bonjet.com",
+    "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3691.401370304706!2d114.17658101534586!3d22.300655248516478!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x340400ef4296cd55%3A0xe8f1cd2b51abccdc!2z5bCW5p2x56eR5a246aSo6YGTMTTomZ_mlrDmlofljY7kuK3lv4NC5bqn!5e0!3m2!1szh-CN!2shk!4v1570622084668!5m2!1sen-US!2shk"
+  }
+}

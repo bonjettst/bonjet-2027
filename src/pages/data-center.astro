@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import datacenter from '../data/datacenter.json';
+---
+
+<BaseLayout
+  title="Data Center — EN71, CPSIA Test Reports & Technical Craft Guides"
+  description="Access Bonjet's compliance test reports (EN71, CPSIA, lead-free alloys), electroplating specifications, metal attachments, soft PVC, silicone, lanyard, and embroidery technical documentation."
+  currentPath="/data-center"
+>
+  <section class="bg-navy-950 text-white bg-navy-grid border-b border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold-400">Technical &amp; Compliance Vault</p>
+          <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight">
+            Data Center &amp; <span class="font-serif italic font-medium text-gold-400">Test Reports</span>
+          </h1>
+          <p class="mt-3 text-sm sm:text-base text-slate-300">
+            Browse {datacenter.documents.length} verified material test reports (CPSIA, EN71-19E), electroplating finish standards, attachment specifications, and process reference sheets.
+          </p>
+        </div>
+
+        <div class="w-full lg:w-80">
+          <input
+            id="dc-search-input"
+            type="text"
+            placeholder="Filter reports (e.g. CPSIA, EN71, Plating)..."
+            class="w-full rounded-xl border border-white/20 bg-white/10 px-4 py-3 text-sm text-white placeholder:text-slate-300 focus:border-gold-400 focus:outline-none"
+          />
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div class="mt-8 flex flex-wrap gap-2">
+        <button
+          type="button"
+          data-dc-cat="all"
+          class="dc-tab rounded-full bg-gold-500 px-3.5 py-1.5 text-xs font-bold text-navy-950 cursor-pointer"
+        >
+          All Documents ({datacenter.documents.length})
+        </button>
+        {datacenter.categories.map((cat) => {
+          const cnt = datacenter.documents.filter((d) => d.categorySlug === cat.slug).length;
+          return (
+            <button
+              type="button"
+              data-dc-cat={cat.slug}
+              class="dc-tab rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-200 hover:border-gold-400 hover:text-gold-400 transition cursor-pointer"
+            >
+              {cat.name} ({cnt})
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+    <div id="dc-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {datacenter.documents.map((doc) => (
+        <div
+          data-dc-card
+          data-cat={doc.categorySlug}
+          data-text={`${doc.title} ${doc.categoryName}`.toLowerCase()}
+          class="flex items-start gap-4 rounded-2xl border border-ivory-200 bg-white p-5 shadow-xs hover:border-gold-500 hover:shadow-md transition"
+        >
+          <div class="h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-ivory-200 bg-ivory-50 flex items-center justify-center p-1.5">
+            {doc.thumbnail ? (
+              <img src={doc.thumbnail} alt={doc.title} loading="lazy" class="max-h-full max-w-full object-contain" />
+            ) : (
+              <span class="font-mono text-xs font-bold text-gold-600">PDF</span>
+            )}
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-gold-600 truncate">
+              {doc.categoryName}
+            </p>
+            <h3 class="mt-1 text-sm font-bold text-navy-900 leading-snug">{doc.title}</h3>
+            <div class="mt-3 flex flex-wrap items-center gap-3">
+              {doc.legacyDownloadUrl && (
+                <a
+                  href={doc.legacyDownloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xs font-semibold text-navy-900 hover:text-gold-600 transition"
+                >
+                  Download PDF &darr;
+                </a>
+              )}
+              <a
+                href={`mailto:sales@bonjet.com?subject=${encodeURIComponent(`Request Technical Report: ${doc.title}`)}`}
+                class="text-xs font-medium text-slate-500 hover:text-gold-600 transition"
+              >
+                Request Latest Copy
+              </a>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const tabs = document.querySelectorAll('.dc-tab');
+      const cards = document.querySelectorAll('[data-dc-card]');
+      const input = document.getElementById('dc-search-input');
+      let activeCat = new URLSearchParams(window.location.search).get('category') || 'all';
+
+      function applyFilter() {
+        const q = (input?.value || '').trim().toLowerCase();
+        cards.forEach((c) => {
+          const matchCat = activeCat === 'all' || c.getAttribute('data-cat') === activeCat;
+          const matchQ = !q || (c.getAttribute('data-text') || '').includes(q);
+          c.classList.toggle('hidden', !(matchCat && matchQ));
+        });
+        tabs.forEach((t) => {
+          const isAct = t.getAttribute('data-dc-cat') === activeCat;
+          t.className = isAct
+            ? 'dc-tab rounded-full bg-gold-500 px-3.5 py-1.5 text-xs font-bold text-navy-950 cursor-pointer'
+            : 'dc-tab rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-slate-200 hover:border-gold-400 hover:text-gold-400 transition cursor-pointer';
+        });
+      }
+
+      tabs.forEach((t) => {
+        t.addEventListener('click', () => {
+          activeCat = t.getAttribute('data-dc-cat') || 'all';
+          applyFilter();
+        });
+      });
+      input?.addEventListener('input', applyFilter);
+      applyFilter();
+    })();
+  </script>
+</BaseLayout>

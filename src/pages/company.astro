@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import pages from '../data/pages.json';
+
+const { company } = pages;
+---
+
+<BaseLayout
+  title="Company Profile & Global Facilities"
+  description="Bonjet International Limited — Hong Kong headquartered pin, badge, medal, lanyard, and promotional gift manufacturer with 64,000 m² of owned Guangdong factories."
+  currentPath="/company"
+>
+  <section class="bg-navy-950 text-white bg-navy-grid border-b border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold-400">About Bonjet International Limited</p>
+      <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight max-w-3xl">
+        Three Decades of <span class="font-serif italic font-medium text-gold-400">Precision OEM Craftsmanship</span>
+      </h1>
+      <p class="mt-4 text-base text-slate-300 max-w-2xl leading-relaxed">
+        From Hong Kong headquarters to 64,000 m² of wholly owned production facilities in Dongguan and Zhongshan, Bonjet combines artisanal finishing with large-scale industrial reliability.
+      </p>
+    </div>
+  </section>
+
+  <!-- Key Metrics -->
+  <section class="border-b border-ivory-200 bg-white">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+      <div>
+        <p class="font-mono text-3xl font-extrabold text-navy-900">64,000 m²</p>
+        <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-gold-600">Manufacturing Footprint</p>
+      </div>
+      <div>
+        <p class="font-mono text-3xl font-extrabold text-navy-900">2,000+</p>
+        <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-gold-600">Skilled Craftsmen &amp; Staff</p>
+      </div>
+      <div>
+        <p class="font-mono text-3xl font-extrabold text-navy-900">10M / mo</p>
+        <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-gold-600">Monthly Piece Capacity</p>
+      </div>
+      <div>
+        <p class="font-mono text-3xl font-extrabold text-navy-900">ISO 9001 &amp; 14001</p>
+        <p class="mt-1 text-xs font-semibold uppercase tracking-wider text-gold-600">Audited Quality &amp; Eco Systems</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Corporate Story & Video -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 space-y-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-6 space-y-5 text-slate-700 leading-relaxed">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">
+          Direct Factory Strength. Global Brand Compliance.
+        </h2>
+        <p>
+          <strong class="text-navy-900">Bonjet International Ltd.</strong> is a leading pin and badge manufacturing company operating its own factories in Guangdong, China, with decades of specialized experience producing lapel pins, keychains, medals, challenge coins, belt buckles, souvenirs, embroidery patches, and lanyards.
+        </p>
+        <p>
+          We specialize in OEM and ODM programs, producing custom-designed, handcrafted lapel pins and badges across processes including genuine cloisonné, imitation hard enamel, soft enamel, photo-etched soft enamel, 3D zinc alloy die-casting, pewter spin-casting, and 4C offset printing.
+        </p>
+        <p>
+          Unlike trading intermediaries, Bonjet holds an official <strong class="text-navy-900">China Government Electroplating License</strong> and operates an <strong class="text-navy-900">in-house sewage treatment plant</strong> to ensure zero environmental disruption. All raw materials comply with strict CPSIA and EN71 lead-content regulations, and our facilities have passed rigorous audits from <strong class="text-navy-900">ISO 9001:2015, ISO 14001:2015, Disney, Lindor, Walmart, and McDonald’s</strong>.
+        </p>
+      </div>
+      <div class="lg:col-span-6 space-y-4">
+        {company.images[0] && (
+          <img
+            src={company.images[0]}
+            alt="Bonjet Facility Overview"
+            class="w-full rounded-2xl border border-ivory-200 shadow-md object-cover"
+          />
+        )}
+        {company.images[1] && (
+          <img
+            src={company.images[1]}
+            alt="Bonjet Production Showcase"
+            class="w-full rounded-2xl border border-ivory-200 shadow-md object-cover"
+          />
+        )}
+      </div>
+    </div>
+
+    <!-- Corporate Film -->
+    <div class="rounded-3xl border border-ivory-200 bg-white p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-gold-600">Corporate Film</p>
+          <h2 class="mt-1 text-2xl font-extrabold text-navy-900">Inside Bonjet Manufacturing</h2>
+        </div>
+        <a href="/factory-tour" class="text-xs font-semibold text-gold-600 hover:text-navy-900">
+          Explore Full Factory Tour &rarr;
+        </a>
+      </div>
+      <div class="aspect-video w-full overflow-hidden rounded-2xl bg-navy-950">
+        <iframe
+          src={company.videoUrl}
+          title="Bonjet Corporate Video"
+          class="h-full w-full"
+          frameborder="0"
+          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- Organization & Global Locations -->
+    <div id="locations" class="scroll-mt-28 space-y-8">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-gold-600">Corporate Structure &amp; Footprint</p>
+        <h2 class="mt-1 text-3xl font-extrabold text-navy-900">Organization Chart &amp; Global Facilities</h2>
+      </div>
+
+      {company.orgChartImage && (
+        <button
+          type="button"
+          data-lightbox-src={company.orgChartImage}
+          data-lightbox-caption="Bonjet International Limited — Organization Chart"
+          class="block w-full overflow-hidden rounded-2xl border border-ivory-200 bg-white p-4 shadow-xs hover:border-gold-500 transition cursor-zoom-in"
+        >
+          <img src={company.orgChartImage} alt="Bonjet Organization Chart" class="mx-auto max-h-[560px] object-contain" />
+        </button>
+      )}
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {company.locations.map((loc, idx) => (
+          <div class="rounded-2xl border border-ivory-200 bg-white p-6 shadow-xs">
+            <span class="font-mono text-[11px] font-bold text-gold-600">SITE 0{idx + 1}</span>
+            <h3 class="mt-1.5 text-lg font-bold text-navy-900">{loc.name}</h3>
+            <p class="mt-2 text-sm text-slate-600 leading-relaxed">{loc.address}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

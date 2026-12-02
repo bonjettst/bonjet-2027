@@ -1,0 +1,51 @@
+{
+  "exhibitionIntro": "We always join HKTDC Hong Kong Gift and Premium fair in April and the booth will be located in Hall 1. Warmly welcome your stop by, reviewing our latest or featured products, discussing business and future cooperation with us.",
+  "exhibitions": [
+    {
+      "title": "2026 HKTDC Gifts Fair",
+      "year": "2026",
+      "image": "/uploads/allimg/20260818/1-260QQ2255E35.jpg"
+    },
+    {
+      "title": "2023 HKTDC Gifts Fair",
+      "year": "2023",
+      "image": "/uploads/allimg/20230331/1-230331124012c4.jpg"
+    },
+    {
+      "title": "2019 HKTDC Gifts Fair",
+      "year": "2019",
+      "image": "/uploads/allimg/20191116/1-191116110S5Z8.JPG"
+    },
+    {
+      "title": "2018 HKTDC Gifts Fair",
+      "year": "2018",
+      "image": "/uploads/allimg/20191116/1-191116110Q2O7.jpg"
+    },
+    {
+      "title": "2017 Mega Show Part 1",
+      "year": "2017",
+      "image": "/uploads/allimg/20191116/1-191116110K94c.jpg"
+    },
+    {
+      "title": "2016 HKTDC Gifts Fair",
+      "year": "2016",
+      "image": "/uploads/allimg/20191116/1-191116110649240.jpg"
+    },
+    {
+      "title": "2015 HKTDC Gift Fair",
+      "year": "2015",
+      "image": "/uploads/allimg/20191116/1-191116110613561.jpg"
+    }
+  ],
+  "seasonalIntro": "Searching for the products for special holidays? To help you develop product or gift proposal, we will provide related novel product suggestions regularly afterwards. We will be thrilled to give you any inspiration for those holiday events! Don't forget to send us enquiry if you are fond of our proposal!",
+  "seasonalItems": [
+    {
+      "title": "Custom Jewelry Brooches",
+      "image": "/uploads/allimg/20191116/1-191116110010U0.jpg"
+    },
+    {
+      "title": "Christmas 3D Ornaments",
+      "image": "/uploads/allimg/20191116/1-19111610595J17.jpg"
+    }
+  ]
+}

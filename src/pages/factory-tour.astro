@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import pages from '../data/pages.json';
+
+const { factoryTour } = pages;
+---
+
+<BaseLayout
+  title="Factory Tour — 64,000 m² Machinery, Workshops & Videos"
+  description="Take a visual tour inside Bonjet's 3 manufacturing buildings covering stamping, die-casting, enameling, electroplating, computerized embroidery, and quality inspection."
+  currentPath="/factory-tour"
+>
+  <section class="bg-navy-950 text-white bg-navy-grid border-b border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold-400">Owned Production Infrastructure</p>
+      <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight">
+        Factory <span class="font-serif italic font-medium text-gold-400">Tour &amp; Machinery</span>
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-slate-300 max-w-3xl leading-relaxed">
+        {factoryTour.note}
+      </p>
+    </div>
+  </section>
+
+  <!-- Production Videos -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+    <div class="mb-8">
+      <p class="font-mono text-xs uppercase tracking-widest text-gold-600">Live Production Lines</p>
+      <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy-900">Factory Walkthrough Videos</h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {factoryTour.videos.map((vUrl, i) => (
+        <div class="overflow-hidden rounded-2xl border border-ivory-200 bg-navy-950 shadow-sm aspect-video">
+          <iframe
+            src={vUrl}
+            title={`Bonjet Factory Tour Video ${i + 1}`}
+            class="h-full w-full"
+            frameborder="0"
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Machinery & Workshop Gallery -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-widest text-gold-600">Machinery &amp; Facilities</p>
+        <h2 class="mt-1 text-2xl sm:text-3xl font-extrabold text-navy-900">
+          Workshop Photography ({factoryTour.photos.length} Views)
+        </h2>
+      </div>
+      <p class="text-xs text-slate-500">Click any photograph to inspect full resolution</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+      {factoryTour.photos.map((photo, idx) => (
+        <button
+          type="button"
+          data-lightbox-src={photo}
+          data-lightbox-caption={`Bonjet Manufacturing Facility — Workshop View ${idx + 1}`}
+          class="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-ivory-200 bg-white shadow-xs hover:border-gold-500 hover:shadow-lg transition cursor-zoom-in"
+        >
+          <img
+            src={photo}
+            alt={`Bonjet Factory Workshop ${idx + 1}`}
+            loading="lazy"
+            class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+          <span class="absolute bottom-2.5 right-2.5 rounded-md bg-navy-950/75 px-2 py-0.5 font-mono text-[10px] text-gold-400">
+            #{String(idx + 1).padStart(2, '0')}
+          </span>
+        </button>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

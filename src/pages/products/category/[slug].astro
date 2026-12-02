@@ -1,0 +1,153 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProductCard from '../../../components/ProductCard.astro';
+import taxonomy from '../../../data/taxonomy.json';
+import products from '../../../data/products.json';
+
+export function getStaticPaths() {
+  const paths = [];
+  for (const parent of taxonomy) {
+    paths.push({
+      params: { slug: parent.slug },
+      props: {
+        isParent: true,
+        category: parent,
+        parentCategory: parent,
+      },
+    });
+    for (const sub of parent.children) {
+      paths.push({
+        params: { slug: sub.slug },
+        props: {
+          isParent: false,
+          category: sub,
+          parentCategory: parent,
+        },
+      });
+    }
+  }
+  return paths;
+}
+
+const { isParent, category, parentCategory } = Astro.props;
+const idSet = new Set(category.productIds);
+const catProducts = products.filter(
+  (p) => idSet.has(p.id) || p.categorySlug === category.slug || (isParent && p.parentSlug === category.slug)
+);
+---
+
+<BaseLayout
+  title={`${category.name} — Custom OEM Manufacturer`}
+  description={`Explore ${catProducts.length} custom ${category.name} designs manufactured by Bonjet International Limited. Direct factory pricing, ISO 9001 & CPSIA certified.`}
+  currentPath={`/products/category/${category.slug}`}
+>
+  <section class="bg-navy-950 text-white bg-navy-grid border-b border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+      <!-- Breadcrumbs -->
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-slate-400 mb-4" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-gold-400 transition">Home</a>
+        <span>/</span>
+        <a href="/products" class="hover:text-gold-400 transition">Products</a>
+        {!isParent && (
+          <>
+            <span>/</span>
+            <a href={`/products/category/${parentCategory.slug}`} class="hover:text-gold-400 transition">
+              {parentCategory.name}
+            </a>
+          </>
+        )}
+        <span>/</span>
+        <span class="text-gold-400 font-semibold">{category.name}</span>
+      </nav>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold-400">
+            {isParent ? 'Manufacturing Division' : parentCategory.name}
+          </p>
+          <h1 class="mt-1.5 text-3xl sm:text-5xl font-extrabold tracking-tight">{category.name}</h1>
+          <p class="mt-2 text-sm text-slate-300">
+            {catProducts.length} custom &amp; stock designs ready for OEM personalization.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button
+            type="button"
+            data-open-search
+            class="rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-xs font-semibold text-white hover:border-gold-400 transition cursor-pointer"
+          >
+            Search All Products
+          </button>
+          <a
+            href="/contact"
+            class="rounded-xl bg-gold-500 px-5 py-2.5 text-xs font-bold text-navy-950 hover:bg-gold-400 transition"
+          >
+            Request Custom Quote
+          </a>
+        </div>
+      </div>
+
+      <!-- Sibling / Subcategory Chips -->
+      {parentCategory.children.length > 0 && (
+        <div class="mt-7 flex flex-wrap gap-2 pt-5 border-t border-white/10">
+          <a
+            href={`/products/category/${parentCategory.slug}`}
+            class:list={[
+              'rounded-full px-3.5 py-1.5 text-xs font-semibold transition',
+              isParent
+                ? 'bg-gold-500 text-navy-950'
+                : 'border border-white/15 bg-white/5 text-slate-200 hover:border-gold-400 hover:text-gold-400',
+            ]}
+          >
+            All {parentCategory.name} ({parentCategory.productIds.length})
+          </a>
+          {parentCategory.children.map((sub) => (
+            <a
+              href={`/products/category/${sub.slug}`}
+              class:list={[
+                'rounded-full px-3.5 py-1.5 text-xs font-semibold transition',
+                !isParent && sub.slug === category.slug
+                  ? 'bg-gold-500 text-navy-950'
+                  : 'border border-white/15 bg-white/5 text-slate-200 hover:border-gold-400 hover:text-gold-400',
+              ]}
+            >
+              {sub.name} ({sub.productIds.length})
+            </a>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
+    {catProducts.length > 0 ? (
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {catProducts.map((p) => (
+          <ProductCard
+            id={p.id}
+            sku={p.sku}
+            title={p.title}
+            image={p.image}
+            categoryName={p.categoryName}
+            categorySlug={p.categorySlug}
+            summary={p.summary}
+          />
+        ))}
+      </div>
+    ) : (
+      <div class="rounded-2xl border border-ivory-200 bg-white p-14 text-center">
+        <p class="text-lg font-bold text-navy-900">Custom OEM Production Available</p>
+        <p class="mt-2 text-sm text-slate-600 max-w-md mx-auto">
+          We manufacture bespoke {category.name} to your exact specifications. Contact our Hong Kong sales team with your design requirements.
+        </p>
+        <a
+          href="/contact"
+          class="mt-6 inline-flex rounded-xl bg-navy-900 px-6 py-3 text-sm font-semibold text-white hover:bg-gold-600 transition"
+        >
+          Send Custom Specification &rarr;
+        </a>
+      </div>
+    )}
+  </section>
+</BaseLayout>

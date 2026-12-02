@@ -1,0 +1,378 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import taxonomy from '../../data/taxonomy.json';
+import products from '../../data/products.json';
+---
+
+<BaseLayout
+  title="Product Catalog — 767+ Custom Metal, Lanyard, Patch & Promotional Products"
+  description="Browse and instantly filter all 767 custom OEM/ODM products manufactured by Bonjet International Limited across 7 divisions."
+  currentPath="/products"
+>
+  <!-- Catalog Hero Header -->
+  <section class="bg-navy-950 text-white bg-navy-grid border-b border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold-400">
+            Complete Manufacturing Catalog
+          </p>
+          <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight">
+            All <span class="font-serif italic font-medium text-gold-400">{products.length} Custom Designs</span>
+          </h1>
+          <p class="mt-3 text-sm sm:text-base text-slate-300">
+            Instant zero-latency search and multi-category filtering across every lapel pin, medal, coin, lanyard, embroidery patch, PVC, silicone, and stock item.
+          </p>
+        </div>
+
+        <!-- Inline Live Search Box -->
+        <div class="w-full lg:w-[420px]">
+          <div class="relative">
+            <svg class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input
+              id="catalog-search-input"
+              type="text"
+              placeholder="Filter by name, material, plating, or SKU..."
+              class="w-full rounded-2xl border border-white/20 bg-white/10 pl-12 pr-10 py-3.5 text-sm text-white placeholder:text-slate-300 focus:border-gold-400 focus:bg-white/15 focus:outline-none transition"
+            />
+            <button
+              id="catalog-search-clear"
+              type="button"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs text-slate-300 hover:text-white cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Filterable Catalog Workspace -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <!-- Left Architectural Filter Sidebar -->
+      <aside class="lg:col-span-3 space-y-5">
+        <div class="rounded-2xl border border-ivory-200 bg-white p-5 shadow-xs sticky top-32">
+          <div class="flex items-center justify-between pb-3 border-b border-ivory-100">
+            <h2 class="font-mono text-xs font-bold uppercase tracking-widest text-navy-900">
+              Filter by Division
+            </h2>
+            <button
+              id="catalog-reset-btn"
+              type="button"
+              class="text-xs font-semibold text-gold-600 hover:text-navy-900 cursor-pointer"
+            >
+              Reset
+            </button>
+          </div>
+
+          <div class="mt-3 space-y-1 max-h-[68vh] overflow-y-auto pr-1">
+            <button
+              type="button"
+              data-filter-parent="all"
+              data-filter-sub=""
+              class="catalog-filter-btn w-full flex items-center justify-between rounded-xl bg-navy-900 px-3 py-2 text-left text-xs font-bold text-white transition cursor-pointer"
+            >
+              <span>All Products</span>
+              <span class="font-mono opacity-80">{products.length}</span>
+            </button>
+
+            {taxonomy.map((cat) => (
+              <div class="pt-2">
+                <button
+                  type="button"
+                  data-filter-parent={cat.slug}
+                  data-filter-sub=""
+                  class="catalog-filter-btn w-full flex items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-bold text-navy-900 hover:bg-ivory-100 transition cursor-pointer"
+                >
+                  <span class="truncate">{cat.name}</span>
+                  <span class="font-mono text-slate-400">{cat.productIds.length}</span>
+                </button>
+                <div class="mt-1 ml-2.5 pl-2.5 border-l border-ivory-200 space-y-0.5">
+                  {cat.children.map((sub) => (
+                    <button
+                      type="button"
+                      data-filter-parent={cat.slug}
+                      data-filter-sub={sub.slug}
+                      class="catalog-filter-btn w-full flex items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[11px] font-medium text-slate-600 hover:bg-ivory-50 hover:text-gold-600 transition cursor-pointer"
+                    >
+                      <span class="truncate">{sub.name}</span>
+                      <span class="font-mono text-[10px] text-slate-400">{sub.productIds.length}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Dynamic Product Grid -->
+      <div class="lg:col-span-9">
+        <!-- Toolbar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-2xl border border-ivory-200 bg-white px-5 py-3.5 mb-6">
+          <div class="text-sm text-slate-600">
+            Showing <strong id="catalog-count" class="text-navy-900">{products.length}</strong> products
+            <span id="catalog-active-label" class="ml-1 font-mono text-xs text-gold-600"></span>
+          </div>
+          <div class="flex items-center gap-3">
+            <label for="catalog-sort" class="text-xs font-medium text-slate-500">Sort:</label>
+            <select
+              id="catalog-sort"
+              class="rounded-lg border border-ivory-200 bg-ivory-50 px-3 py-1.5 text-xs font-semibold text-navy-900 focus:border-gold-500 focus:outline-none"
+            >
+              <option value="newest">Newest First</option>
+              <option value="az">Name A &rarr; Z</option>
+              <option value="za">Name Z &rarr; A</option>
+              <option value="sku">SKU Ascending</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+          <!-- Initial SSR fallback: first 24 products for SEO & instant first paint -->
+          {products.slice(0, 24).map((p) => (
+            <a
+              href={`/products/${p.id}`}
+              class="group flex flex-col overflow-hidden rounded-2xl border border-ivory-200/90 bg-white shadow-xs hover:border-gold-500/70 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
+            >
+              <div class="relative aspect-[4/3] w-full overflow-hidden product-plinth border-b border-ivory-100 flex items-center justify-center p-4">
+                <img src={p.image} alt={p.title} loading="lazy" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500" />
+                <span class="absolute top-3 left-3 rounded-md bg-navy-900/85 px-2 py-0.5 font-mono text-[10px] font-medium text-gold-400">{p.sku}</span>
+              </div>
+              <div class="flex flex-1 flex-col p-4">
+                <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-gold-600 truncate">{p.categoryName}</p>
+                <h3 class="mt-1 text-sm font-bold text-navy-900 group-hover:text-gold-600 transition line-clamp-2">{p.title}</h3>
+                <p class="mt-1.5 text-xs text-slate-500 line-clamp-2 flex-1">{p.summary}</p>
+                <div class="mt-3 pt-3 border-t border-ivory-100 flex items-center justify-between text-xs font-semibold text-navy-800">
+                  <span>View Specs</span>
+                  <span class="text-gold-600">&rarr;</span>
+                </div>
+              </div>
+            </a>
+          ))}
+        </div>
+
+        <!-- Pagination / Load More -->
+        <div id="catalog-pagination" class="mt-10 flex items-center justify-center gap-2"></div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const grid = document.getElementById('catalog-grid');
+      const countEl = document.getElementById('catalog-count');
+      const activeLabelEl = document.getElementById('catalog-active-label');
+      const searchInput = document.getElementById('catalog-search-input');
+      const clearBtn = document.getElementById('catalog-search-clear');
+      const sortSelect = document.getElementById('catalog-sort');
+      const paginationEl = document.getElementById('catalog-pagination');
+      const resetBtn = document.getElementById('catalog-reset-btn');
+      const filterBtns = document.querySelectorAll('.catalog-filter-btn');
+
+      const PAGE_SIZE = 24;
+      let allItems = [];
+      let state = {
+        parent: 'all',
+        sub: '',
+        q: '',
+        sort: 'newest',
+        page: 1,
+      };
+
+      // Parse URL params if any
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('q')) {
+        state.q = params.get('q');
+        if (searchInput) searchInput.value = state.q;
+      }
+      if (params.get('category')) {
+        state.parent = params.get('category');
+      }
+
+      function esc(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function updateButtonStyles() {
+        filterBtns.forEach((btn) => {
+          const p = btn.getAttribute('data-filter-parent') || '';
+          const s = btn.getAttribute('data-filter-sub') || '';
+          const active = p === state.parent && s === state.sub;
+          if (s) {
+            btn.className = active
+              ? 'catalog-filter-btn w-full flex items-center justify-between rounded-lg bg-gold-500/15 px-2.5 py-1.5 text-left text-[11px] font-bold text-gold-700 transition cursor-pointer'
+              : 'catalog-filter-btn w-full flex items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[11px] font-medium text-slate-600 hover:bg-ivory-50 hover:text-gold-600 transition cursor-pointer';
+          } else {
+            btn.className = active
+              ? 'catalog-filter-btn w-full flex items-center justify-between rounded-xl bg-navy-900 px-3 py-2 text-left text-xs font-bold text-white transition cursor-pointer'
+              : 'catalog-filter-btn w-full flex items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-bold text-navy-900 hover:bg-ivory-100 transition cursor-pointer';
+          }
+        });
+      }
+
+      function render() {
+        if (!allItems.length) return;
+        const q = state.q.trim().toLowerCase();
+        clearBtn?.classList.toggle('hidden', !q);
+        const tokens = q.split(/\s+/).filter(Boolean);
+
+        let filtered = allItems.filter((item) => {
+          if (state.sub && item.c !== state.sub) return false;
+          if (!state.sub && state.parent !== 'all' && item.p !== state.parent && item.c !== state.parent) return false;
+          if (tokens.length > 0) {
+            const hay = `${item.t} ${item.sku} ${item.cn} ${item.pn} ${item.d}`.toLowerCase();
+            for (const tok of tokens) {
+              if (!hay.includes(tok)) return false;
+            }
+          }
+          return true;
+        });
+
+        if (state.sort === 'az') {
+          filtered.sort((a, b) => a.t.localeCompare(b.t));
+        } else if (state.sort === 'za') {
+          filtered.sort((a, b) => b.t.localeCompare(a.t));
+        } else if (state.sort === 'sku') {
+          filtered.sort((a, b) => parseInt(a.id, 10) - parseInt(b.id, 10));
+        } else {
+          filtered.sort((a, b) => parseInt(b.id, 10) - parseInt(a.id, 10));
+        }
+
+        const total = filtered.length;
+        const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+        if (state.page > totalPages) state.page = 1;
+        const start = (state.page - 1) * PAGE_SIZE;
+        const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+        countEl.textContent = String(total);
+        activeLabelEl.textContent = state.sub
+          ? `· ${pageItems[0]?.cn || state.sub}`
+          : state.parent !== 'all'
+          ? `· ${pageItems[0]?.pn || state.parent}`
+          : '';
+
+        if (pageItems.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full rounded-2xl border border-ivory-200 bg-white py-16 px-6 text-center">
+              <p class="text-lg font-bold text-navy-900">No products match your current filter</p>
+              <p class="mt-1 text-sm text-slate-500">Try clearing your search term or exploring another division.</p>
+              <button type="button" onclick="document.getElementById('catalog-reset-btn').click()" class="mt-4 rounded-xl bg-navy-900 px-5 py-2.5 text-xs font-semibold text-white hover:bg-gold-600 transition cursor-pointer">
+                Reset All Filters
+              </button>
+            </div>
+          `;
+        } else {
+          grid.innerHTML = pageItems
+            .map(
+              (p) => `
+              <a href="/products/${encodeURIComponent(p.id)}" class="group flex flex-col overflow-hidden rounded-2xl border border-ivory-200/90 bg-white shadow-xs hover:border-gold-500/70 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300">
+                <div class="relative aspect-[4/3] w-full overflow-hidden product-plinth border-b border-ivory-100 flex items-center justify-center p-4">
+                  <img src="${esc(p.img)}" alt="${esc(p.t)}" loading="lazy" class="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-500" />
+                  <span class="absolute top-3 left-3 rounded-md bg-navy-900/85 px-2 py-0.5 font-mono text-[10px] font-medium text-gold-400">${esc(p.sku)}</span>
+                </div>
+                <div class="flex flex-1 flex-col p-4">
+                  <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-gold-600 truncate">${esc(p.cn)}</p>
+                  <h3 class="mt-1 text-sm font-bold text-navy-900 group-hover:text-gold-600 transition line-clamp-2">${esc(p.t)}</h3>
+                  <p class="mt-1.5 text-xs text-slate-500 line-clamp-2 flex-1">${esc(p.d)}</p>
+                  <div class="mt-3 pt-3 border-t border-ivory-100 flex items-center justify-between text-xs font-semibold text-navy-800">
+                    <span class="group-hover:text-gold-600 transition">View Specs</span>
+                    <span class="text-gold-600 group-hover:translate-x-1 transition-transform">&rarr;</span>
+                  </div>
+                </div>
+              </a>
+            `
+            )
+            .join('');
+        }
+
+        // Render pagination
+        if (totalPages <= 1) {
+          paginationEl.innerHTML = '';
+        } else {
+          const pages = [];
+          const maxButtons = 7;
+          let pStart = Math.max(1, state.page - 3);
+          let pEnd = Math.min(totalPages, pStart + maxButtons - 1);
+          pStart = Math.max(1, pEnd - maxButtons + 1);
+
+          pages.push(
+            `<button type="button" data-page="${Math.max(1, state.page - 1)}" ${state.page === 1 ? 'disabled' : ''} class="rounded-lg border border-ivory-200 bg-white px-3 py-2 text-xs font-semibold text-navy-900 disabled:opacity-40 hover:border-gold-500 cursor-pointer">&larr; Prev</button>`
+          );
+          for (let i = pStart; i <= pEnd; i++) {
+            pages.push(
+              `<button type="button" data-page="${i}" class="rounded-lg px-3.5 py-2 text-xs font-bold transition cursor-pointer ${
+                i === state.page
+                  ? 'bg-navy-900 text-white'
+                  : 'border border-ivory-200 bg-white text-navy-900 hover:border-gold-500'
+              }">${i}</button>`
+            );
+          }
+          pages.push(
+            `<button type="button" data-page="${Math.min(totalPages, state.page + 1)}" ${state.page === totalPages ? 'disabled' : ''} class="rounded-lg border border-ivory-200 bg-white px-3 py-2 text-xs font-semibold text-navy-900 disabled:opacity-40 hover:border-gold-500 cursor-pointer">Next &rarr;</button>`
+          );
+          paginationEl.innerHTML = pages.join('');
+          paginationEl.querySelectorAll('button[data-page]').forEach((b) => {
+            b.addEventListener('click', () => {
+              state.page = parseInt(b.getAttribute('data-page') || '1', 10);
+              render();
+              window.scrollTo({ top: 240, behavior: 'smooth' });
+            });
+          });
+        }
+        updateButtonStyles();
+      }
+
+      fetch('/search-index.json')
+        .then((r) => r.json())
+        .then((data) => {
+          allItems = data;
+          render();
+        });
+
+      searchInput?.addEventListener('input', function () {
+        state.q = searchInput.value;
+        state.page = 1;
+        render();
+      });
+
+      clearBtn?.addEventListener('click', function () {
+        state.q = '';
+        searchInput.value = '';
+        state.page = 1;
+        render();
+      });
+
+      sortSelect?.addEventListener('change', function () {
+        state.sort = sortSelect.value;
+        state.page = 1;
+        render();
+      });
+
+      resetBtn?.addEventListener('click', function () {
+        state = { parent: 'all', sub: '', q: '', sort: 'newest', page: 1 };
+        if (searchInput) searchInput.value = '';
+        if (sortSelect) sortSelect.value = 'newest';
+        render();
+      });
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', function () {
+          state.parent = btn.getAttribute('data-filter-parent') || 'all';
+          state.sub = btn.getAttribute('data-filter-sub') || '';
+          state.page = 1;
+          render();
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const swatches = [
+  { code: 'PMS 186 C', name: 'Crimson Red', hex: '#C8102E' },
+  { code: 'PMS 485 C', name: 'Signal Red', hex: '#DA291C' },
+  { code: 'PMS 021 C', name: 'Vibrant Orange', hex: '#FE5000' },
+  { code: 'PMS 123 C', name: 'Golden Yellow', hex: '#FFC72C' },
+  { code: 'PMS 109 C', name: 'Sun Yellow', hex: '#FFD100' },
+  { code: 'PMS 355 C', name: 'Emerald Green', hex: '#009639' },
+  { code: 'PMS 342 C', name: 'Forest Green', hex: '#006747' },
+  { code: 'PMS 327 C', name: 'Deep Teal', hex: '#008375' },
+  { code: 'PMS 299 C', name: 'Sky Cyan', hex: '#00A3E0' },
+  { code: 'PMS 286 C', name: 'Royal Blue', hex: '#0032A0' },
+  { code: 'PMS 282 C', name: 'Maritime Navy', hex: '#041E42' },
+  { code: 'PMS 268 C', name: 'Imperial Purple', hex: '#582C83' },
+  { code: 'PMS 219 C', name: 'Magenta Pink', hex: '#DA1884' },
+  { code: 'PMS 871 C', name: 'Metallic Gold', hex: '#84754E' },
+  { code: 'PMS 877 C', name: 'Metallic Silver', hex: '#8A8D8F' },
+  { code: 'PMS 4695 C', name: 'Espresso Brown', hex: '#4F2C1D' },
+  { code: 'PMS Cool Gray 7 C', name: 'Steel Gray', hex: '#97999B' },
+  { code: 'PMS Black C', name: 'Jet Black', hex: '#2D2926' },
+];
+---
+
+<BaseLayout
+  title="Pantone® Solid Coated Color Guide — Enamel & Lanyard Matching"
+  description="Interactive Pantone Solid Coated (PMS) quick-reference color guide for custom enamel lapel pins, soft PVC, silicone, and lanyard printing at Bonjet."
+  currentPath="/pantone"
+>
+  <section class="bg-navy-950 text-white bg-navy-grid border-b border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold-400">Color Calibration Reference</p>
+      <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight">
+        Pantone® <span class="font-serif italic font-medium text-gold-400">Color Reference Guide</span>
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
+        We mix custom hard enamel, soft enamel, PVC compounds, and silkscreen inks strictly to the <strong>Pantone Solid Coated (C)</strong> book. Click any swatch below to copy its PMS code for your inquiry brief.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 space-y-12">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      {swatches.map((sw) => (
+        <button
+          type="button"
+          data-copy-pms={sw.code}
+          class="group overflow-hidden rounded-2xl border border-ivory-200 bg-white shadow-xs hover:border-gold-500 hover:shadow-lg transition text-left cursor-pointer"
+        >
+          <div class="h-24 w-full" style={`background-color: ${sw.hex};`}></div>
+          <div class="p-3.5">
+            <p class="font-mono text-xs font-bold text-navy-900 group-hover:text-gold-600 transition">{sw.code}</p>
+            <p class="text-[11px] text-slate-500">{sw.name}</p>
+            <p class="mt-1 font-mono text-[10px] text-slate-400 copy-hint">Click to copy</p>
+          </div>
+        </button>
+      ))}
+    </div>
+
+    <div class="rounded-2xl border border-ivory-200 bg-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <p class="font-mono text-xs uppercase tracking-widest text-gold-600">Official Color Library</p>
+        <h2 class="text-xl font-bold text-navy-900">Need the full Pantone Color Finder?</h2>
+        <p class="text-sm text-slate-600">
+          Note: Screen displays vary from physical pigments. For exact production calibration, specify Pantone Solid Coated (C) numbers in your RFQ. For gradient artwork, choose 4C Offset Printing (CMYK).
+        </p>
+      </div>
+      <a
+        href="https://www.pantone.com/articles"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="shrink-0 rounded-xl bg-navy-900 px-5 py-3 text-xs font-bold text-white hover:bg-gold-600 transition"
+      >
+        Visit Pantone.com &nearr;
+      </a>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      document.querySelectorAll('[data-copy-pms]').forEach((btn) => {
+        btn.addEventListener('click', async function () {
+          const code = btn.getAttribute('data-copy-pms') || '';
+          try {
+            await navigator.clipboard.writeText(code);
+            const hint = btn.querySelector('.copy-hint');
+            if (hint) {
+              hint.textContent = 'Copied!';
+              hint.classList.add('text-emerald-600', 'font-semibold');
+              setTimeout(() => {
+                hint.textContent = 'Click to copy';
+                hint.classList.remove('text-emerald-600', 'font-semibold');
+              }, 1600);
+            }
+          } catch {}
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

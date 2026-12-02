@@ -1,0 +1,124 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import SearchModal from '../components/SearchModal.astro';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  currentPath?: string;
+}
+
+const {
+  title = 'Bonjet International Limited — Custom Metal Crafts, Lapel Pins, Medals & Promotional Gifts',
+  description = 'Leading Hong Kong & China OEM/ODM manufacturer with 30+ years experience, 64,000 m² facilities, ISO 9001 & 14001 certified. Custom lapel pins, medals, challenge coins, lanyards, embroidery patches, PVC & silicone crafts.',
+  ogImage = '/uploads/allimg/20201229/1-2012291U921O1.jpg',
+  currentPath = Astro.url.pathname,
+} = Astro.props;
+
+const fullTitle = title.includes('Bonjet') ? title : `${title} | Bonjet International Limited`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen flex flex-col bg-ivory-50 text-navy-900 antialiased">
+    <Header currentPath={currentPath} />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+    <SearchModal />
+
+    <!-- Global Lightbox Modal for Factory, Leaflets, Product Zoom -->
+    <div
+      id="bonjet-lightbox"
+      class="fixed inset-0 z-[100] hidden items-center justify-center bg-navy-950/92 backdrop-blur-md p-4 md:p-8"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image preview"
+    >
+      <button
+        id="bonjet-lightbox-close"
+        type="button"
+        class="absolute top-5 right-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-navy-900/80 text-white hover:border-gold-400 hover:text-gold-400 transition cursor-pointer"
+        aria-label="Close preview"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div class="max-w-5xl w-full flex flex-col items-center gap-4">
+        <img
+          id="bonjet-lightbox-img"
+          src=""
+          alt=""
+          class="max-h-[82vh] max-w-full rounded-xl object-contain bg-white/5 shadow-2xl border border-white/10"
+        />
+        <p id="bonjet-lightbox-caption" class="text-sm font-medium text-ivory-100/90 text-center"></p>
+      </div>
+    </div>
+
+    <script is:inline>
+      (function () {
+        const lb = document.getElementById('bonjet-lightbox');
+        const lbImg = document.getElementById('bonjet-lightbox-img');
+        const lbCap = document.getElementById('bonjet-lightbox-caption');
+        const lbClose = document.getElementById('bonjet-lightbox-close');
+
+        function closeLb() {
+          if (!lb) return;
+          lb.classList.add('hidden');
+          lb.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+
+        window.openBonjetLightbox = function (src, caption) {
+          if (!lb || !lbImg) return;
+          lbImg.src = src;
+          lbImg.alt = caption || 'Preview';
+          if (lbCap) lbCap.textContent = caption || '';
+          lb.classList.remove('hidden');
+          lb.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        };
+
+        lbClose?.addEventListener('click', closeLb);
+        lb?.addEventListener('click', function (e) {
+          if (e.target === lb) closeLb();
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeLb();
+        });
+        document.addEventListener('click', function (e) {
+          const trigger = e.target.closest('[data-lightbox-src]');
+          if (trigger) {
+            e.preventDefault();
+            window.openBonjetLightbox(
+              trigger.getAttribute('data-lightbox-src'),
+              trigger.getAttribute('data-lightbox-caption') || ''
+            );
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>

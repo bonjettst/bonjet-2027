@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InquiryForm from '../components/InquiryForm.astro';
+import pages from '../data/pages.json';
+
+const { contact, company } = pages;
+---
+
+<BaseLayout
+  title="Contact Us — Hong Kong Headquarters & OEM Quotation"
+  description="Contact Bonjet International Limited in Hong Kong (Tel: +852 2632 7033, Email: sales@bonjet.com) for custom lapel pins, medals, lanyards, patches, and OEM manufacturing quotes."
+  currentPath="/contact"
+>
+  <section class="bg-navy-950 text-white bg-navy-grid border-b border-white/10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+      <p class="font-mono text-xs uppercase tracking-[0.2em] text-gold-400">Direct Hong Kong Sales Desk</p>
+      <h1 class="mt-2 text-3xl sm:text-5xl font-extrabold tracking-tight">
+        Contact <span class="font-serif italic font-medium text-gold-400">Bonjet International</span>
+      </h1>
+      <p class="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl">
+        Send your custom specifications, dimensions, target quantities, and artwork requirements. Our Hong Kong account managers respond within 24 business hours.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <!-- Left Inquiry Form -->
+      <div class="lg:col-span-7">
+        <InquiryForm />
+      </div>
+
+      <!-- Right Office Details & Map -->
+      <div class="lg:col-span-5 space-y-6">
+        <div class="rounded-2xl border border-ivory-200 bg-white p-6 sm:p-8 shadow-sm space-y-5">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest text-gold-600">Hong Kong Headquarters</p>
+            <h2 class="mt-1 text-xl font-extrabold text-navy-900">{contact.companyName}</h2>
+          </div>
+
+          <div class="space-y-4 text-sm text-slate-600">
+            <div>
+              <p class="font-semibold text-navy-900">Office Address</p>
+              <p class="mt-0.5 leading-relaxed">{contact.address}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 pt-2 border-t border-ivory-100">
+              <div>
+                <p class="font-semibold text-navy-900">Telephone</p>
+                <a href="tel:+85226327033" class="mt-0.5 block text-gold-600 font-semibold hover:underline">
+                  {contact.tel}
+                </a>
+              </div>
+              <div>
+                <p class="font-semibold text-navy-900">Fax</p>
+                <p class="mt-0.5">{contact.fax}</p>
+              </div>
+            </div>
+            <div class="pt-2 border-t border-ivory-100">
+              <p class="font-semibold text-navy-900">Direct Sales Email</p>
+              <a href={`mailto:${contact.email}`} class="mt-0.5 block text-gold-600 font-bold text-base hover:underline">
+                {contact.email}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Embedded Map -->
+        {contact.mapEmbedUrl && (
+          <div class="overflow-hidden rounded-2xl border border-ivory-200 bg-white shadow-sm h-72">
+            <iframe
+              src={contact.mapEmbedUrl}
+              title="Bonjet Hong Kong Office Map"
+              class="h-full w-full"
+              style="border:0;"
+              loading="lazy"
+              allowfullscreen
+            ></iframe>
+          </div>
+        )}
+
+        <!-- Factory Sites Summary -->
+        <div class="rounded-2xl border border-ivory-200 bg-ivory-100/70 p-6 space-y-3">
+          <p class="font-mono text-xs font-bold uppercase tracking-widest text-gold-600">Factories &amp; Logistics</p>
+          {company.locations.slice(0, 3).map((loc) => (
+            <div class="text-xs">
+              <p class="font-bold text-navy-900">{loc.name}</p>
+              <p class="text-slate-600">{loc.address}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

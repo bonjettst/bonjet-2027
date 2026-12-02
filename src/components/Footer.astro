@@ -1,0 +1,111 @@
+---
+import taxonomy from '../data/taxonomy.json';
+import pages from '../data/pages.json';
+
+const contact = pages.contact;
+---
+
+<footer class="bg-navy-950 text-ivory-100 border-t border-white/10 mt-24">
+  <div class="h-px w-full gold-rule opacity-70"></div>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12">
+      <!-- Brand & Authority -->
+      <div class="lg:col-span-4 space-y-5">
+        <div class="flex items-center gap-3">
+          <img
+            src="/template/pc/skin/images/logo.png"
+            alt="Bonjet International Limited Logo"
+            class="h-12 w-auto object-contain"
+          />
+          <div>
+            <p class="text-lg font-extrabold tracking-tight text-white">BONJET</p>
+            <p class="font-mono text-[10px] uppercase tracking-[0.18em] text-gold-400">
+              Bonjet International Limited
+            </p>
+          </div>
+        </div>
+        <p class="text-sm leading-relaxed text-slate-300">
+          Precision OEM &amp; ODM manufacturer of custom lapel pins, medals, challenge coins, lanyards, embroidery patches, soft PVC, and silicone crafts. Trusted by global brands with 64,000 m² of owned manufacturing facilities in Guangdong, China.
+        </p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <span class="rounded-md border border-gold-500/30 bg-gold-500/10 px-2.5 py-1 font-mono text-[11px] text-gold-400">ISO 9001:2015</span>
+          <span class="rounded-md border border-gold-500/30 bg-gold-500/10 px-2.5 py-1 font-mono text-[11px] text-gold-400">ISO 14001:2015</span>
+          <span class="rounded-md border border-white/15 bg-white/5 px-2.5 py-1 font-mono text-[11px] text-slate-300">CPSIA Compliant</span>
+        </div>
+      </div>
+
+      <!-- Product Divisions -->
+      <div class="lg:col-span-3">
+        <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-gold-400">
+          Product Divisions
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+          {taxonomy.map((cat) => (
+            <li>
+              <a href={`/products/category/${cat.slug}`} class="hover:text-gold-400 transition flex items-center justify-between">
+                <span>{cat.name}</span>
+                <span class="font-mono text-xs text-slate-500">{cat.productIds.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Quick Resources -->
+      <div class="lg:col-span-2">
+        <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-gold-400">
+          Resources
+        </h3>
+        <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+          <li><a href="/company" class="hover:text-gold-400 transition">Company Profile</a></li>
+          <li><a href="/factory-tour" class="hover:text-gold-400 transition">Factory Tour</a></li>
+          <li><a href="/data-center" class="hover:text-gold-400 transition">Data Center &amp; Tests</a></li>
+          <li><a href="/leaflets" class="hover:text-gold-400 transition">Product Leaflets</a></li>
+          <li><a href="/news" class="hover:text-gold-400 transition">Exhibitions &amp; News</a></li>
+          <li><a href="/faq" class="hover:text-gold-400 transition">Ordering FAQ</a></li>
+          <li><a href="/pantone" class="hover:text-gold-400 transition">Pantone Color Guide</a></li>
+        </ul>
+      </div>
+
+      <!-- Hong Kong Office -->
+      <div class="lg:col-span-3">
+        <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-gold-400">
+          Hong Kong Headquarters
+        </h3>
+        <div class="mt-4 space-y-3 text-sm text-slate-300">
+          <p class="leading-relaxed">{contact.address}</p>
+          <p>
+            <span class="text-slate-500">Tel:</span>{' '}
+            <a href="tel:+85226327033" class="hover:text-gold-400 transition">{contact.tel}</a>
+          </p>
+          <p>
+            <span class="text-slate-500">Fax:</span> {contact.fax}
+          </p>
+          <p>
+            <span class="text-slate-500">Email:</span>{' '}
+            <a href={`mailto:${contact.email}`} class="text-gold-400 hover:underline">{contact.email}</a>
+          </p>
+          <div class="pt-2">
+            <a
+              href="/contact"
+              class="inline-flex items-center gap-2 rounded-xl border border-gold-500/40 bg-gold-500/15 px-4 py-2.5 text-xs font-semibold text-gold-400 hover:bg-gold-500 hover:text-navy-950 transition"
+            >
+              Start a Custom Inquiry &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Legal Row -->
+    <div class="mt-14 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400">
+      <p>&copy; 2027 Bonjet International Limited. All rights reserved.</p>
+      <div class="flex items-center gap-6">
+        <a href="/privacy-policy" class="hover:text-white transition">Privacy Policy</a>
+        <a href="/products" class="hover:text-white transition">Full Catalog</a>
+        <a href="/contact" class="hover:text-white transition">Contact Us</a>
+      </div>
+    </div>
+  </div>
+</footer>

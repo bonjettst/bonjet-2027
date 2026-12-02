@@ -1,0 +1,276 @@
+---
+import taxonomy from '../data/taxonomy.json';
+
+export interface Props {
+  currentPath?: string;
+}
+const { currentPath = '/' } = Astro.props;
+
+function isActive(prefix: string) {
+  if (prefix === '/') return currentPath === '/';
+  return currentPath.startsWith(prefix);
+}
+---
+
+<header class="sticky top-0 z-50 border-b border-ivory-200/90 bg-ivory-50/92 backdrop-blur-md">
+  <!-- Top B2B Authority Bar -->
+  <div class="bg-navy-900 text-ivory-100/90 text-xs">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 py-2">
+      <div class="flex items-center gap-4 sm:gap-6">
+        <span class="hidden md:inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-gold-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-gold-400"></span>
+          ISO 9001:2015 &amp; ISO 14001:2015 Certified OEM Manufacturer
+        </span>
+        <span class="md:hidden font-mono text-[11px] text-gold-400">Bonjet International Ltd. · HK</span>
+      </div>
+      <div class="flex items-center gap-4 sm:gap-6">
+        <a href="tel:+85226327033" class="inline-flex items-center gap-1.5 hover:text-gold-400 transition">
+          <svg class="h-3.5 w-3.5 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+          <span>(852) 2632 7033</span>
+        </a>
+        <a href="mailto:sales@bonjet.com" class="hidden sm:inline-flex items-center gap-1.5 hover:text-gold-400 transition">
+          <svg class="h-3.5 w-3.5 text-gold-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+          <span>sales@bonjet.com</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Bar -->
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 h-18">
+    <!-- Brand Lockup (Original Company Logo Preserved) -->
+    <a href="/" class="flex items-center gap-3 group shrink-0">
+      <img
+        src="/template/pc/skin/images/logo.png"
+        alt="Bonjet International Limited Logo"
+        class="h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+      />
+      <div class="leading-tight">
+        <span class="block text-lg font-extrabold tracking-tight text-navy-900">BONJET</span>
+        <span class="block font-mono text-[10px] uppercase tracking-[0.16em] text-gold-600">
+          Bonjet International Ltd.
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden lg:flex items-center gap-1" aria-label="Primary">
+      <!-- Products Mega Menu -->
+      <div class="relative group">
+        <a
+          href="/products"
+          class:list={[
+            'inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-semibold transition',
+            isActive('/products') ? 'text-gold-600 bg-ivory-100' : 'text-navy-900 hover:bg-ivory-100 hover:text-gold-600',
+          ]}
+        >
+          Products
+          <svg class="h-3.5 w-3.5 opacity-60 group-hover:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+
+        <!-- Mega Menu Panel -->
+        <div class="pointer-events-none opacity-0 translate-y-2 group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[880px]">
+          <div class="rounded-2xl border border-ivory-200 bg-white p-6 shadow-2xl shadow-navy-900/10">
+            <div class="flex items-center justify-between border-b border-ivory-100 pb-4 mb-5">
+              <div>
+                <p class="font-mono text-[11px] uppercase tracking-widest text-gold-600">7 Manufacturing Divisions</p>
+                <p class="text-sm font-semibold text-navy-900">767+ Custom &amp; Stock Product Designs</p>
+              </div>
+              <a
+                href="/products"
+                class="inline-flex items-center gap-1.5 rounded-lg bg-navy-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-gold-600 transition"
+              >
+                Explore All Products &rarr;
+              </a>
+            </div>
+            <div class="grid grid-cols-3 gap-x-6 gap-y-5">
+              {taxonomy.map((cat) => (
+                <div>
+                  <a
+                    href={`/products/category/${cat.slug}`}
+                    class="flex items-center justify-between text-sm font-bold text-navy-900 hover:text-gold-600 transition"
+                  >
+                    <span>{cat.name}</span>
+                    <span class="font-mono text-[11px] font-normal text-slate-400">{cat.productIds.length}</span>
+                  </a>
+                  <ul class="mt-2 space-y-1">
+                    {cat.children.slice(0, 5).map((sub) => (
+                      <li>
+                        <a
+                          href={`/products/category/${sub.slug}`}
+                          class="block text-xs text-slate-600 hover:text-gold-600 transition truncate"
+                        >
+                          {sub.name}
+                        </a>
+                      </li>
+                    ))}
+                    {cat.children.length > 5 && (
+                      <li>
+                        <a
+                          href={`/products/category/${cat.slug}`}
+                          class="block text-xs font-semibold text-gold-600 hover:text-navy-900 transition"
+                        >
+                          + {cat.children.length - 5} more categories
+                        </a>
+                      </li>
+                    )}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a
+        href="/factory-tour"
+        class:list={[
+          'rounded-lg px-3.5 py-2 text-sm font-semibold transition',
+          isActive('/factory-tour') ? 'text-gold-600 bg-ivory-100' : 'text-navy-900 hover:bg-ivory-100 hover:text-gold-600',
+        ]}
+      >
+        Factory Tour
+      </a>
+
+      <a
+        href="/data-center"
+        class:list={[
+          'rounded-lg px-3.5 py-2 text-sm font-semibold transition',
+          isActive('/data-center') ? 'text-gold-600 bg-ivory-100' : 'text-navy-900 hover:bg-ivory-100 hover:text-gold-600',
+        ]}
+      >
+        Data Center
+      </a>
+
+      <a
+        href="/leaflets"
+        class:list={[
+          'rounded-lg px-3.5 py-2 text-sm font-semibold transition',
+          isActive('/leaflets') ? 'text-gold-600 bg-ivory-100' : 'text-navy-900 hover:bg-ivory-100 hover:text-gold-600',
+        ]}
+      >
+        Leaflets
+      </a>
+
+      <a
+        href="/news"
+        class:list={[
+          'rounded-lg px-3.5 py-2 text-sm font-semibold transition',
+          isActive('/news') ? 'text-gold-600 bg-ivory-100' : 'text-navy-900 hover:bg-ivory-100 hover:text-gold-600',
+        ]}
+      >
+        News &amp; Fairs
+      </a>
+
+      <!-- Company Dropdown -->
+      <div class="relative group">
+        <a
+          href="/company"
+          class:list={[
+            'inline-flex items-center gap-1 rounded-lg px-3.5 py-2 text-sm font-semibold transition',
+            isActive('/company') || isActive('/faq') || isActive('/pantone')
+              ? 'text-gold-600 bg-ivory-100'
+              : 'text-navy-900 hover:bg-ivory-100 hover:text-gold-600',
+          ]}
+        >
+          Company
+          <svg class="h-3.5 w-3.5 opacity-60 group-hover:rotate-180 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </a>
+        <div class="pointer-events-none opacity-0 translate-y-2 group-hover:pointer-events-auto group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 absolute right-0 top-full pt-3 w-56">
+          <div class="rounded-xl border border-ivory-200 bg-white p-2 shadow-xl">
+            <a href="/company" class="block rounded-lg px-3 py-2 text-sm font-medium text-navy-900 hover:bg-ivory-50 hover:text-gold-600 transition">Company Profile</a>
+            <a href="/company#locations" class="block rounded-lg px-3 py-2 text-sm font-medium text-navy-900 hover:bg-ivory-50 hover:text-gold-600 transition">Organization &amp; Facilities</a>
+            <a href="/faq" class="block rounded-lg px-3 py-2 text-sm font-medium text-navy-900 hover:bg-ivory-50 hover:text-gold-600 transition">Custom Ordering FAQ</a>
+            <a href="/pantone" class="block rounded-lg px-3 py-2 text-sm font-medium text-navy-900 hover:bg-ivory-50 hover:text-gold-600 transition">Pantone Color Guide</a>
+            <a href="/privacy-policy" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-ivory-50 hover:text-gold-600 transition">Privacy Policy</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Actions: Search + Quote CTA + Mobile Hamburger -->
+    <div class="flex items-center gap-2.5">
+      <button
+        type="button"
+        data-open-search
+        class="inline-flex items-center gap-2 rounded-xl border border-ivory-200 bg-white px-3 py-2 text-xs font-medium text-slate-600 shadow-xs hover:border-gold-500 hover:text-navy-900 transition cursor-pointer"
+        aria-label="Search products"
+      >
+        <svg class="h-4 w-4 text-gold-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.85-5.15a7 7 0 11-14 0 7 7 0 0114 0z" />
+        </svg>
+        <span class="hidden sm:inline">Search catalog</span>
+        <kbd class="hidden xl:inline-flex items-center rounded bg-ivory-100 px-1.5 py-0.5 font-mono text-[10px] text-slate-500">⌘K</kbd>
+      </button>
+
+      <a
+        href="/contact"
+        class="hidden sm:inline-flex items-center gap-1.5 rounded-xl bg-navy-900 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-gold-600 transition"
+      >
+        Request Quote
+      </a>
+
+      <button
+        id="mobile-menu-toggle"
+        type="button"
+        class="lg:hidden flex h-10 w-10 items-center justify-center rounded-xl border border-ivory-200 bg-white text-navy-900 cursor-pointer"
+        aria-label="Toggle menu"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer -->
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-ivory-200 bg-white px-4 py-5 space-y-4">
+    <div class="grid grid-cols-2 gap-2">
+      <a href="/products" class="rounded-lg bg-ivory-50 px-3 py-2.5 text-sm font-semibold text-navy-900">All Products (767)</a>
+      <a href="/factory-tour" class="rounded-lg bg-ivory-50 px-3 py-2.5 text-sm font-semibold text-navy-900">Factory Tour</a>
+      <a href="/data-center" class="rounded-lg bg-ivory-50 px-3 py-2.5 text-sm font-semibold text-navy-900">Data Center</a>
+      <a href="/leaflets" class="rounded-lg bg-ivory-50 px-3 py-2.5 text-sm font-semibold text-navy-900">Leaflets</a>
+      <a href="/news" class="rounded-lg bg-ivory-50 px-3 py-2.5 text-sm font-semibold text-navy-900">News &amp; Fairs</a>
+      <a href="/company" class="rounded-lg bg-ivory-50 px-3 py-2.5 text-sm font-semibold text-navy-900">Company Profile</a>
+      <a href="/faq" class="rounded-lg bg-ivory-50 px-3 py-2.5 text-sm font-semibold text-navy-900">Ordering FAQ</a>
+      <a href="/pantone" class="rounded-lg bg-ivory-50 px-3 py-2.5 text-sm font-semibold text-navy-900">Pantone Guide</a>
+    </div>
+    <div class="border-t border-ivory-100 pt-3">
+      <p class="font-mono text-[11px] uppercase tracking-wider text-gold-600 mb-2">Product Lines</p>
+      <div class="flex flex-wrap gap-1.5">
+        {taxonomy.map((cat) => (
+          <a
+            href={`/products/category/${cat.slug}`}
+            class="rounded-full border border-ivory-200 px-3 py-1 text-xs font-medium text-navy-800"
+          >
+            {cat.name}
+          </a>
+        ))}
+      </div>
+    </div>
+    <a
+      href="/contact"
+      class="block w-full rounded-xl bg-navy-900 py-3 text-center text-sm font-semibold text-white"
+    >
+      Request OEM / ODM Quote
+    </a>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const btn = document.getElementById('mobile-menu-toggle');
+    const menu = document.getElementById('mobile-menu');
+    btn?.addEventListener('click', function () {
+      menu?.classList.toggle('hidden');
+    });
+  })();
+</script>

@@ -1,0 +1,56 @@
+{
+  "heroSlides": [
+    {
+      "image": "/uploads/allimg/20201229/1-2012291U921O1.jpg",
+      "alt": "bonjet"
+    },
+    {
+      "image": "/uploads/allimg/20201224/1-201224130S3P2.jpg",
+      "alt": "Bonjet Custom Craftsmanship Showcase 2"
+    },
+    {
+      "image": "/uploads/allimg/20201224/1-201224130SJO.jpg",
+      "alt": "Bonjet Custom Craftsmanship Showcase 3"
+    },
+    {
+      "image": "/uploads/allimg/20201224/1-201224130T3C6.jpg",
+      "alt": "Bonjet Custom Craftsmanship Showcase 4"
+    },
+    {
+      "image": "/uploads/allimg/20201224/1-201224130TSG.jpg",
+      "alt": "Bonjet Custom Craftsmanship Showcase 5"
+    },
+    {
+      "image": "/uploads/allimg/20201224/1-201224130U1530.jpg",
+      "alt": "Bonjet Custom Craftsmanship Showcase 6"
+    }
+  ],
+  "hotProducts": [
+    {
+      "image": "/uploads/allimg/20230215/1-2302151P14Ca.jpg",
+      "title": "Pin Display Banner",
+      "href": "/leaflets"
+    },
+    {
+      "image": "/uploads/allimg/20221124/1-221124095133332.jpg",
+      "title": "Custom Photo Case",
+      "href": "/leaflets"
+    },
+    {
+      "image": "/uploads/allimg/20221124/1-22112409504c34.jpg",
+      "title": "Museum Buttons",
+      "href": "/leaflets"
+    },
+    {
+      "image": "/uploads/allimg/20221124/1-22112409502A28.jpg",
+      "title": "Custom Saddle Head Nails",
+      "href": "/leaflets"
+    }
+  ],
+  "bestSellerIds": [
+    "315",
+    "310"
+  ],
+  "companySummary": "Bonjet International Ltd. is a leading pin and badge manufacturing company which has its own factories in China with over 25 years experience in the field of making lapel pins, key chains, medals, coins, belt buckles, souvenirs, embroidery patches and lanyards. We have our manufacturing site over 64,000 square meters and increasingly 2000 skillful workers...",
+  "companyImage": "/uploads/allimg/20191116/1-191116095UE64.jpg"
+}
