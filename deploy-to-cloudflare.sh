@@ -3,6 +3,6 @@
 set -e
 npm run build
 npx wrangler pages deploy "./dist" \
-  --project-name bonjet-static \
+  --project-name bonjet-2027 \
   --branch main \
   --commit-dirty=true
